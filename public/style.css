@@ -1,911 +1,606 @@
 /* =====================================================
-   STYLE.CSS - Apple-Inspired Design
-   =====================================================
-   This file styles the Pärt-Anton budget tracker.
-
-   BEGINNER EXPLANATION:
-   CSS (Cascading Style Sheets) controls how HTML looks.
-   - HTML = structure (skeleton)
-   - CSS = appearance (paint, wallpaper, furniture)
-
-   CSS SYNTAX:
-   selector {
-     property: value;
-   }
-
-   Example:
-   h1 {
-     color: blue;        ← Makes all <h1> elements blue
-     font-size: 32px;    ← Sets font size to 32 pixels
-   }
-*/
+   STYLE.CSS — Pärt-Anton Budget Tracker
+   Nordic minimal design
+   ===================================================== */
 
 /* ===================================== */
-/* RESET & BASE STYLES */
+/* RESET & BASE STYLES                   */
 /* ===================================== */
 
-/* Reset default browser styles for consistency across browsers */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/*
-  WHAT IS box-sizing: border-box?
-  It makes width/height calculations easier.
-  Without it: width = content only
-  With it: width = content + padding + border
-  (Much more intuitive!)
-*/
-
 /* ===================================== */
-/* TYPOGRAPHY & COLORS (INTERIOR MAGAZINE STYLE) */
+/* DESIGN TOKENS                         */
 /* ===================================== */
 
 :root {
-  /* Color Palette - Warm, inviting interior magazine colors */
-  --bg-primary: #fefbf6;
-  --bg-secondary: #fff8f0;
-  --bg-gradient: linear-gradient(135deg, #fef5e7 0%, #fff8f0 50%, #f4e8d8 100%);
+  /* --- Surfaces --- */
+  --bg-page:    #f5f3ef;   /* warm off-white, like uncoated paper */
+  --bg-card:    #ffffff;
+  --bg-subtle:  #f0ede8;   /* slightly warmer, used for controls and hover */
 
-  --text-primary: #2d2a26;
-  --text-secondary: #6b635a;
-  --text-tertiary: #9b9389;
+  /* --- Text --- */
+  --text-primary:   #1a1917;
+  --text-secondary: #5c5853;
+  --text-tertiary:  #9a948d;
 
-  /* Accent Colors - Warm, playful palette inspired by interior design */
-  --accent-terracotta: #d4745f;
-  --accent-terracotta-hover: #c4624f;
-  --accent-sage: #8a9a7b;
-  --accent-sage-hover: #7a8a6b;
-  --accent-mustard: #e8b44f;
-  --accent-coral: #ff8c69;
-  --accent-teal: #5ba89a;
-  --accent-plum: #9c6b98;
+  /* --- Accent: one primary, one warm used sparingly --- */
+  --accent:         #2e4a3e;  /* deep forest green */
+  --accent-hover:   #243c32;
+  --accent-muted:   #e8efe9;  /* pale green tint for badge backgrounds */
 
-  --accent-green: #7fb069;
-  --accent-red: #e07856;
-  --accent-blue: #6c9bd1;
+  --accent-warm:    #a0522d;  /* burnt sienna — used only for total budget value */
+  --accent-warm-bg: #f5ece5;  /* pale sienna tint — used only for that card */
 
-  --border-light: #e8dfd2;
-  --border-medium: #d4c5b0;
+  /* --- Borders --- */
+  --border:       #ddd9d3;
+  --border-focus: #2e4a3e;
 
-  /* Playful shadows with warm tones */
-  --shadow-sm: 0 2px 8px rgba(212, 116, 95, 0.08);
-  --shadow-md: 0 4px 16px rgba(212, 116, 95, 0.12);
-  --shadow-lg: 0 8px 32px rgba(212, 116, 95, 0.16);
-  --shadow-colored: 0 4px 20px rgba(138, 154, 123, 0.2);
+  /* --- Shadows: clean, purposeful --- */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
 
-  /* Spacing */
-  --spacing-xs: 8px;
-  --spacing-sm: 12px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-2xl: 48px;
+  /* --- Typography --- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
 
-  /* Border Radius - More playful, rounded */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  /* Type scale (1.25 ratio) */
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.875rem;   /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg:   1.125rem;   /* 18px */
+  --text-xl:   1.5rem;     /* 24px */
+  --text-2xl:  2rem;       /* 32px */
+  --text-3xl:  3rem;       /* 48px */
+
+  /* Spacing (8px base unit) */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Border radius — restrained */
+  --radius-sm: 4px;   /* chips, badges */
+  --radius-md: 6px;   /* inputs, buttons */
+  --radius-lg: 8px;   /* cards */
 }
-
-/*
-  WHAT ARE CSS VARIABLES?
-  Variables let you reuse values throughout your CSS.
-  Define: --accent-blue: #007aff;
-  Use: color: var(--accent-blue);
-
-  Benefits: Change one value, updates everywhere!
-*/
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-  background: var(--bg-gradient);
-  color: var(--text-primary);
-  line-height: 1.6;
-  font-size: 16px;
-  min-height: 100vh;
-  position: relative;
-}
-
-/* Decorative background elements */
-body::before {
-  content: '';
-  position: fixed;
-  top: -50%;
-  right: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(138, 154, 123, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
-  z-index: -1;
-  animation: float 20s ease-in-out infinite;
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  bottom: -30%;
-  left: -10%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(212, 116, 95, 0.12) 0%, transparent 70%);
-  border-radius: 50%;
-  z-index: -1;
-  animation: float 15s ease-in-out infinite reverse;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(30px, 30px) scale(1.1);
-  }
-}
-
-/*
-  FONT STACK EXPLAINED:
-  -apple-system = San Francisco (Apple's font on Mac/iOS)
-  BlinkMacSystemFont = Chrome on Mac
-  Segoe UI = Windows
-  Roboto = Android
-  The browser uses the first available font from the list.
-*/
 
 /* ===================================== */
-/* CONTAINER & LAYOUT */
+/* BODY                                  */
+/* ===================================== */
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: var(--text-base);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===================================== */
+/* CONTAINER & LAYOUT                    */
 /* ===================================== */
 
 .container {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: var(--spacing-2xl) var(--spacing-lg);
+  padding: var(--space-12) var(--space-6);
 }
 
-/*
-  max-width: 1200px = container never gets wider than 1200px
-  margin: 0 auto = centers the container horizontally
-  0 = top/bottom margin, auto = left/right margin (auto centers it)
-*/
-
 /* ===================================== */
-/* HEADER */
+/* HEADER                                */
 /* ===================================== */
 
 .header {
-  text-align: center;
-  margin-bottom: var(--spacing-2xl);
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border);
 }
 
 .headline {
-  font-size: 56px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  background: linear-gradient(135deg, var(--accent-terracotta) 0%, var(--accent-plum) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: var(--spacing-sm);
-  position: relative;
-  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: var(--space-2);
 }
-
-.headline::after {
-  content: '🏡';
-  position: absolute;
-  top: -10px;
-  right: -50px;
-  font-size: 32px;
-  animation: wiggle 3s ease-in-out infinite;
-}
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-10deg); }
-  75% { transform: rotate(10deg); }
-}
-
-/*
-  letter-spacing: -0.02em = tighten spacing between letters slightly
-  em = relative to font size (0.02em = 2% of font size)
-  Negative value = tighter, positive = looser
-*/
 
 .subtitle {
-  font-size: 20px;
-  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
   font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* ===================================== */
-/* TOTALS SECTION (TOP & BOTTOM) */
+/* TOTALS SECTION                        */
 /* ===================================== */
 
 .totals-section {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 251, 246, 0.9) 100%);
-  backdrop-filter: blur(10px);
-  border-radius: var(--radius-xl);
-  padding: var(--spacing-xl);
-  margin-bottom: var(--spacing-xl);
-  box-shadow: var(--shadow-lg);
-  border: 2px solid rgba(212, 116, 95, 0.1);
-  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
-}
-
-.totals-section::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -5%;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(232, 180, 79, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
 }
 
 .totals-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-lg);
+  gap: 1px;
+  background: var(--border);  /* 1px gaps become hairline dividers */
 }
-
-/*
-  GRID EXPLAINED:
-  display: grid = use CSS Grid layout (modern, powerful layout system)
-  grid-template-columns: repeat(3, 1fr) = create 3 equal columns
-    - repeat(3, ...) = repeat 3 times
-    - 1fr = one fraction (equal parts)
-  gap: 24px = space between grid items
-
-  Result: 3 cards side-by-side with equal width
-*/
 
 .total-card {
-  text-align: center;
-  padding: var(--spacing-xl);
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: var(--radius-lg);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 2px solid transparent;
-  position: relative;
-  z-index: 1;
-}
-
-.total-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: var(--shadow-colored);
-  border-color: rgba(212, 116, 95, 0.3);
-}
-
-/* Fun decorative icons for each card */
-.total-card::before {
-  content: '💰';
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  font-size: 24px;
-  opacity: 0.3;
-  transition: all 0.3s ease;
-}
-
-.total-card:hover::before {
-  opacity: 0.6;
-  transform: scale(1.2) rotate(15deg);
+  background: var(--bg-card);
+  padding: var(--space-6) var(--space-8);
 }
 
 .total-cost-card {
-  background: linear-gradient(135deg, var(--accent-terracotta) 0%, var(--accent-coral) 100%);
-  color: white;
-  border: none;
-}
-
-.total-cost-card::before {
-  content: '🏠';
-}
-
-.total-cost-card .total-label,
-.total-cost-card .total-value {
-  color: white;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* Add different icons for each card type */
-.total-card:nth-child(2)::before {
-  content: '📦';
-}
-
-.total-card:nth-child(3)::before {
-  content: '🎯';
+  background: var(--accent-warm-bg);
 }
 
 .total-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: var(--spacing-xs);
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-2);
 }
 
 .total-value {
-  font-size: 32px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
   color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.total-cost-card .total-value {
+  color: var(--accent-warm);
 }
 
 /* ===================================== */
-/* ADD PURCHASE FORM */
+/* ADD PURCHASE FORM                     */
 /* ===================================== */
 
 .add-purchase-section {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 251, 246, 0.9) 100%);
-  backdrop-filter: blur(10px);
-  border-radius: var(--radius-xl);
-  padding: var(--spacing-xl);
-  margin-bottom: var(--spacing-xl);
-  box-shadow: var(--shadow-lg);
-  border: 2px solid rgba(138, 154, 123, 0.15);
-  position: relative;
-  overflow: hidden;
-}
-
-.add-purchase-section::after {
-  content: '✨';
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  font-size: 48px;
-  opacity: 0.1;
-  animation: sparkle 4s ease-in-out infinite;
-}
-
-@keyframes sparkle {
-  0%, 100% { opacity: 0.1; transform: scale(1); }
-  50% { opacity: 0.3; transform: scale(1.2); }
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-card);
 }
 
 .section-title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: var(--spacing-lg);
-  color: var(--accent-terracotta);
-  position: relative;
-  display: inline-block;
-}
-
-.section-title::after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 60px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-mustard), var(--accent-coral));
-  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-md);
+  gap: var(--space-4);
 }
 
-/*
-  2-column grid for form fields
-  On smaller screens, we'll switch to 1 column (see responsive section below)
-*/
-
 .form-input {
-  padding: var(--spacing-md) var(--spacing-lg);
-  border: 2px solid var(--border-light);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  font-size: 16px;
-  font-family: inherit;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  background: rgba(255, 255, 255, 0.8);
+  font-size: var(--text-base);
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-card);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
 }
 
 .form-input:focus {
   outline: none;
-  border-color: var(--accent-sage);
-  background: white;
-  box-shadow: 0 0 0 4px rgba(138, 154, 123, 0.15);
-  transform: translateY(-2px);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(46, 74, 62, 0.12);
 }
 
 .form-input::placeholder {
   color: var(--text-tertiary);
-  opacity: 0.6;
 }
-
-/*
-  FOCUS STATE:
-  When you click into an input field, it gets a blue border and subtle glow.
-  outline: none = removes default browser outline
-  box-shadow = blue glow effect (0.1 = 10% opacity)
-*/
 
 .checkbox-label {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--space-2);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
 }
 
 .form-checkbox {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   cursor: pointer;
+  accent-color: var(--accent);
 }
 
 /* ===================================== */
-/* BUTTONS */
+/* BUTTONS                               */
 /* ===================================== */
 
 .btn {
-  padding: var(--spacing-sm) var(--spacing-lg);
+  padding: var(--space-3) var(--space-5);
   border: none;
-  border-radius: var(--radius-sm);
-  font-size: 16px;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: 500;
+  font-family: var(--font-body);
   cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: inherit;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  letter-spacing: 0.01em;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-sage) 0%, var(--accent-teal) 100%);
-  color: white;
-  grid-column: span 2; /* Span across 2 columns in the grid */
-  box-shadow: 0 4px 14px rgba(138, 154, 123, 0.3);
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-primary::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-.btn-primary:hover::before {
-  width: 300px;
-  height: 300px;
+  background: var(--accent);
+  color: #ffffff;
+  grid-column: span 2;
+  padding: var(--space-4) var(--space-6);
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(138, 154, 123, 0.4);
+  background: var(--accent-hover);
 }
 
 .btn-primary:active {
-  transform: translateY(-1px);
+  background: var(--accent-hover);
+  opacity: 0.9;
 }
-
-/*
-  BUTTON STATES:
-  :hover = when mouse is over button
-  :active = when button is being clicked
-  Transform creates subtle movement for better UX
-*/
 
 .btn-delete {
   background: transparent;
-  color: var(--accent-red);
-  border: 1px solid var(--accent-red);
-  padding: 6px 12px;
-  font-size: 14px;
+  color: var(--text-tertiary);
+  border: 1px solid var(--border);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
 }
 
 .btn-delete:hover {
-  background: var(--accent-red);
-  color: white;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
 }
 
 /* ===================================== */
-/* PURCHASES TABLE */
+/* PURCHASES TABLE                       */
 /* ===================================== */
 
 .purchases-section {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 251, 246, 0.9) 100%);
-  backdrop-filter: blur(10px);
-  border-radius: var(--radius-xl);
-  padding: var(--spacing-xl);
-  margin-bottom: var(--spacing-xl);
-  box-shadow: var(--shadow-lg);
-  border: 2px solid rgba(212, 116, 95, 0.1);
-  position: relative;
-  overflow: hidden;
-}
-
-.purchases-section::before {
-  content: '🛋️';
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  font-size: 42px;
-  opacity: 0.1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-card);
 }
 
 .table-container {
-  overflow-x: auto; /* Allows horizontal scrolling on small screens */
+  overflow-x: auto;
 }
 
 .purchases-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: var(--spacing-lg);
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
 }
 
-/*
-  border-collapse: collapse = merges adjacent cell borders into one
-  Without it, you'd see double borders between cells
-*/
-
 .purchases-table thead {
-  background: var(--bg-tertiary);
+  border-bottom: 2px solid var(--border);
 }
 
 .purchases-table th {
-  padding: var(--spacing-md);
+  padding: var(--space-3) var(--space-4);
   text-align: left;
-  font-size: 14px;
+  font-size: var(--text-xs);
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 2px solid var(--border-light);
+  letter-spacing: 0.07em;
+  white-space: nowrap;
 }
 
 .purchases-table td {
-  padding: var(--spacing-md);
-  border-bottom: 1px solid var(--border-light);
-  font-size: 15px;
-}
-
-.purchases-table tbody tr {
-  transition: all 0.3s ease;
-  position: relative;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  vertical-align: middle;
 }
 
 .purchases-table tbody tr:hover {
-  background: linear-gradient(90deg, rgba(232, 180, 79, 0.08) 0%, rgba(138, 154, 123, 0.08) 100%);
+  background: var(--bg-subtle);
 }
 
-.purchases-table tbody tr:hover::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: linear-gradient(180deg, var(--accent-terracotta), var(--accent-mustard));
-  border-radius: 0 4px 4px 0;
-}
-
-/*
-  Hover effect: Row gets light gray background when you hover over it
-  Makes it easier to see which row you're looking at
-*/
-
-/* Editable cells get a subtle indicator on hover */
 .purchases-table td.editable {
-  cursor: pointer;
-  position: relative;
+  cursor: text;
 }
 
 .purchases-table td.editable:hover {
-  background: rgba(0, 122, 255, 0.05);
+  background: var(--bg-subtle);
 }
 
-/* Input fields when editing inline */
+/* Inline edit inputs */
 .purchases-table input[type="text"],
 .purchases-table input[type="number"],
 .purchases-table textarea {
   width: 100%;
-  padding: var(--spacing-xs);
-  border: 1px solid var(--accent-blue);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-focus);
   border-radius: var(--radius-sm);
-  font-size: 15px;
-  font-family: inherit;
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  background: white;
 }
 
-/* Product link styling */
+/* Product link */
 .product-link {
-  color: var(--accent-teal);
-  text-decoration: none;
-  transition: all 0.2s ease;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.15s ease;
   font-weight: 500;
-  position: relative;
-}
-
-.product-link::after {
-  content: '🔗';
-  margin-left: 4px;
-  opacity: 0;
-  transition: opacity 0.2s ease;
+  font-size: var(--text-sm);
 }
 
 .product-link:hover {
-  color: var(--accent-sage);
-  text-decoration: none;
-}
-
-.product-link:hover::after {
-  opacity: 1;
+  text-decoration-color: var(--accent);
 }
 
 /* Status badge */
 .status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 13px;
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
   font-weight: 600;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .status-badge.bought {
-  background: linear-gradient(135deg, rgba(127, 176, 105, 0.2) 0%, rgba(138, 154, 123, 0.2) 100%);
-  color: var(--accent-green);
-  border-color: var(--accent-green);
-}
-
-.status-badge.bought::before {
-  content: '✓ ';
-  font-weight: bold;
+  background: var(--accent-muted);
+  color: var(--accent);
 }
 
 .status-badge.not-bought {
-  background: rgba(155, 147, 137, 0.1);
+  background: var(--bg-subtle);
   color: var(--text-tertiary);
-  border-color: var(--border-light);
-}
-
-.status-badge.not-bought::before {
-  content: '⏳ ';
 }
 
 /* Status checkbox */
 .status-checkbox {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   cursor: pointer;
+  accent-color: var(--accent);
 }
 
 /* Room badge */
 .room-badge {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 12px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
   font-weight: 500;
-  background: rgba(138, 154, 123, 0.15);
-  color: var(--accent-sage);
-  border: 1px solid rgba(138, 154, 123, 0.25);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
 }
 
 .room-none {
-  background: rgba(155, 147, 137, 0.1);
   color: var(--text-tertiary);
-  border-color: var(--border-light);
+  background: transparent;
+  border-color: transparent;
 }
 
 /* Room dropdown in table (inline editing) */
 .purchases-table select {
   width: 100%;
-  padding: var(--spacing-xs);
-  border: 1px solid var(--accent-blue);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-focus);
   border-radius: var(--radius-sm);
-  font-size: 15px;
-  font-family: inherit;
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
   background: white;
 }
 
 /* ===================================== */
-/* FILTER, SORT & SEARCH CONTROLS */
+/* FILTER, SORT & SEARCH CONTROLS        */
 /* ===================================== */
 
 .controls-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-lg);
-  margin-top: var(--spacing-md);
-  background: rgba(255, 255, 255, 0.5);
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+  background: var(--bg-subtle);
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--border);
   align-items: flex-end;
 }
 
 .control-group {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: var(--space-2);
 }
 
 .control-group-search {
   flex: 1;
-  min-width: 200px;
+  min-width: 180px;
 }
 
 .control-label {
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.07em;
 }
 
 .filter-chips {
   display: flex;
-  gap: var(--spacing-xs);
+  gap: var(--space-1);
 }
 
 .chip {
-  padding: 6px 16px;
-  border: 2px solid var(--border-light);
-  border-radius: 20px;
-  background: transparent;
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 500;
+  font-family: var(--font-body);
   color: var(--text-secondary);
-  transition: all 0.2s ease;
-  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .chip:hover {
-  border-color: var(--accent-sage);
-  color: var(--accent-sage);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .chip.active {
-  background: var(--accent-sage);
-  border-color: var(--accent-sage);
-  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
-.filter-select {
-  padding: 8px 16px;
-  font-size: 14px;
-  border-radius: 20px;
-  border: 2px solid var(--border-light);
-  background: white;
-  cursor: pointer;
-  font-family: inherit;
+.filter-select,
+.search-input {
+  padding: 6px 12px;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font-family: var(--font-body);
   color: var(--text-secondary);
-  transition: all 0.2s ease;
+  transition: border-color 0.15s ease;
 }
 
-.filter-select:focus {
-  border-color: var(--accent-sage);
-  box-shadow: 0 0 0 3px rgba(138, 154, 123, 0.15);
+.filter-select:focus,
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(46, 74, 62, 0.12);
   outline: none;
 }
 
 .search-input {
-  padding: 8px 16px;
-  font-size: 14px;
-  border-radius: 20px;
-  border: 2px solid var(--border-light);
-  background: white;
-  font-family: inherit;
   width: 100%;
-  transition: all 0.2s ease;
-}
-
-.search-input:focus {
-  border-color: var(--accent-sage);
-  box-shadow: 0 0 0 3px rgba(138, 154, 123, 0.15);
-  outline: none;
 }
 
 .search-input::placeholder {
   color: var(--text-tertiary);
-  opacity: 0.6;
 }
 
 /* ===================================== */
-/* LOADING, ERROR, EMPTY STATES */
+/* LOADING, ERROR, EMPTY STATES          */
 /* ===================================== */
 
 .loading {
   text-align: center;
-  padding: var(--spacing-2xl);
+  padding: var(--space-12);
   color: var(--text-secondary);
 }
 
 .loading-spinner {
-  width: 40px;
-  height: 40px;
-  margin: 0 auto var(--spacing-md);
-  border: 4px solid var(--border-light);
-  border-top-color: var(--accent-blue);
+  width: 36px;
+  height: 36px;
+  margin: 0 auto var(--space-4);
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: spin 0.7s linear infinite;
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-/*
-  ANIMATION EXPLAINED:
-  @keyframes defines an animation
-  "spin" = animation name
-  to { transform: rotate(360deg) } = rotate 360 degrees
-  animation: spin 0.8s linear infinite = run "spin" animation
-    - 0.8s = duration (0.8 seconds)
-    - linear = constant speed
-    - infinite = repeat forever
-*/
-
 .error-message {
-  background: rgba(255, 59, 48, 0.1);
-  color: var(--accent-red);
-  padding: var(--spacing-lg);
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: var(--space-5);
   border-radius: var(--radius-md);
+  border: 1px solid #fecaca;
   text-align: center;
 }
 
 .empty-state {
   text-align: center;
-  padding: var(--spacing-2xl);
+  padding: var(--space-12);
   color: var(--text-secondary);
-  font-size: 18px;
+  font-size: var(--text-lg);
 }
 
 /* ===================================== */
-/* FOOTER */
+/* FOOTER                                */
 /* ===================================== */
 
 .footer {
   text-align: center;
-  padding: var(--spacing-xl) 0;
+  padding: var(--space-8) 0 var(--space-4);
   color: var(--text-tertiary);
-  font-size: 14px;
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  border-top: 1px solid var(--border);
+  margin-top: var(--space-4);
 }
 
 /* ===================================== */
-/* RESPONSIVE DESIGN (MOBILE-FRIENDLY) */
+/* RESPONSIVE DESIGN                     */
 /* ===================================== */
 
-/* Tablet screens (below 768px) */
 @media (max-width: 768px) {
   .headline {
-    font-size: 36px;
+    font-size: 2rem;
   }
 
   .totals-grid {
-    grid-template-columns: 1fr; /* Stack cards vertically on mobile */
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .form-grid {
-    grid-template-columns: 1fr; /* Single column form on mobile */
+    grid-template-columns: 1fr;
   }
 
   .btn-primary {
-    grid-column: span 1; /* Button takes 1 column on mobile */
-  }
-
-  .total-value {
-    font-size: 28px;
+    grid-column: span 1;
   }
 
   .controls-bar {
@@ -925,92 +620,71 @@ body::after {
   }
 }
 
-/*
-  MEDIA QUERIES EXPLAINED:
-  @media (max-width: 768px) = apply these styles only on screens 768px or smaller
-  This makes the layout responsive (adapts to screen size)
-
-  Mobile changes:
-  - Headline smaller (36px instead of 48px)
-  - Totals stack vertically (1 column instead of 3)
-  - Form fields stack vertically (1 column instead of 2)
-*/
-
-/* Small mobile screens (below 480px) */
 @media (max-width: 480px) {
   .container {
-    padding: var(--spacing-lg) var(--spacing-md);
+    padding: var(--space-6) var(--space-4);
   }
 
   .headline {
-    font-size: 28px;
+    font-size: 1.625rem;
   }
 
   .subtitle {
-    font-size: 16px;
+    font-size: var(--text-xs);
   }
 
   .purchases-table th,
   .purchases-table td {
-    padding: var(--spacing-sm);
-    font-size: 13px;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
   }
 }
 
 /* ===================================== */
-/* LINK EXTRACTION UI - NEW FEATURE */
+/* LINK EXTRACTION UI                    */
 /* ===================================== */
 
 .link-input-container {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
-}
-
-.extraction-status {
-  display: none;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-weight: 500;
-  align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--space-2);
 }
 
 .extraction-status {
   display: flex;
   align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
-/* Loading state */
 .extraction-loading {
-  background: rgba(0, 122, 255, 0.1);
-  color: var(--accent-blue);
+  background: rgba(46, 74, 62, 0.08);
+  color: var(--accent);
 }
 
 .extraction-spinner {
   display: inline-block;
-  width: 14px;
-  height: 14px;
-  border: 2px solid rgba(0, 122, 255, 0.3);
-  border-top-color: var(--accent-blue);
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(46, 74, 62, 0.25);
+  border-top-color: var(--accent);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: spin 0.7s linear infinite;
 }
 
-/* Success state */
 .extraction-success {
-  background: rgba(52, 199, 89, 0.1);
-  color: var(--accent-green);
+  background: var(--accent-muted);
+  color: var(--accent);
 }
 
-/* Error state */
 .extraction-error {
-  background: rgba(255, 59, 48, 0.1);
-  color: var(--accent-red);
+  background: #fef2f2;
+  color: #b91c1c;
 }
 
-/* Icon styling */
 .extraction-icon {
   display: inline-flex;
   align-items: center;
@@ -1018,11 +692,11 @@ body::after {
   width: 16px;
   height: 16px;
   font-weight: bold;
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 
 /* ===================================== */
-/* UTILITY CLASSES */
+/* UTILITY CLASSES                       */
 /* ===================================== */
 
 .hidden {
@@ -1034,18 +708,9 @@ body::after {
 }
 
 .mt-lg {
-  margin-top: var(--spacing-lg);
+  margin-top: var(--space-6);
 }
 
 .mb-lg {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--space-6);
 }
-
-/*
-  UTILITY CLASSES:
-  Small reusable classes for common styling needs
-  .hidden = hide element
-  .text-center = center text
-  .mt-lg = margin-top large
-  .mb-lg = margin-bottom large
-*/
